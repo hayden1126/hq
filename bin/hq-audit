@@ -127,6 +127,7 @@ if [[ -d "$HOME/vault/projects" ]]; then
         # which marks a collaborator-owned repo — a separate axis, and one that
         # stays checked out and registered.)
         grep -q "^mirrored: false" "$f" 2>/dev/null && continue
+        is_exempt "$(basename "$f" .md)" && continue
         if ! grep -q -- "- vault: $rel" "$HQ_REGISTRY" 2>/dev/null; then
             warn "vault/$rel matches no registry entry and is not marked 'mirrored: false' (no local checkout)"
             found=1; drift=1
