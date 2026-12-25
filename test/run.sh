@@ -818,6 +818,26 @@ REG
     assert_ok "$BIN/hq-audit"
 }
 
+# An exempt directory (hq itself, dotclaude) is never registered, so its vault
+# file can match no registry entry. It has a local checkout, so `mirrored: false`
+# would be untrue: the exemption alone must be enough to skip it.
+test_audit_skips_the_vault_file_of_an_exempt_dir() {
+    "$BIN/hq-bootstrap" >/dev/null
+    cat > "$T/hq/REGISTRY.md" <<REG
+# Registry
+
+## demo
+- path: code/demo
+- status: active
+- career: no
+- summary: A demo.
+REG
+    mkdir -p "$T/code/demo"; touch "$T/code/demo/x"
+    mkdir -p "$T/vault/projects"
+    printf -- '---\nrepo: hq\n---\n' > "$T/vault/projects/hq.md"
+    assert_ok "$BIN/hq-audit"
+}
+
 # The same file without the marker is a genuine orphan: no registry entry and
 # nothing saying it is remote-only. That is drift, and `external` is not the
 # marker (it is the ownership axis), so a file carrying only `external` still warns.
