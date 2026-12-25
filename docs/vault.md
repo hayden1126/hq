@@ -15,7 +15,8 @@ from your repos; the vault's job is to be the single source of truth for a CV or
 - **A back-reference from the registry.** A project's `REGISTRY.md` entry points at its fact-file with
   `vault: projects/<slug>.md`. `hq-audit`'s vault cross-check validates this both ways: a registered
   project with neither a `vault:` entry nor `career: no` is flagged, and a `projects/*.md` file that
-  matches no registry entry is flagged.
+  matches no registry entry is flagged. A file named after an exempt path in `layout.toml` (such as
+  `projects/hq.md`) is skipped, because exempt directories are never registered.
 - **A `synced-from:` stamp** in each fact-file, of the form `synced-from: <name>@<short-sha>`.
   `hq-sync-vault` compares the `<short-sha>` after the `@` against the repo's current `git HEAD` and
   reports how many commits the facts have fallen behind.
